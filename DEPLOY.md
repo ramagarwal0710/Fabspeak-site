@@ -1,5 +1,10 @@
 # fabspeak.com live publishing (no PC needed)
 
+> **Dec 17, 2026: the live Worker is FabSpeak revamp r1.3**, and this branch holds its source
+> (`worker/index.js`, `worker/revamp.js`, `worker/revamp.css.txt`, `worker/hairline.min.js.txt`) and its
+> uploadable bundle (`worker/index.bundle.js`). The live-publishing switch-on below is already done.
+> Never upload an older bundle: it removes the revamp. Site checks are described in `TESTING.md`.
+
 Every content skill (MES skill, mes-funny, AI learning) now publishes in two places:
 
 1. **Cloudflare D1 `fabspeak-posts`** (id `1cb44881-1d02-4bad-b553-12500e272728`): one row per post,
@@ -33,6 +38,7 @@ then run `python "07_Website/tools/publish_site.py"`.
 After that, publishing never needs the PC again.
 
 ## Files
-- `worker/index.js` — Worker source (static site + live posts + newsletter)
+- `worker/index.js` — Worker source (static site + live posts + newsletter + revamp hooks)
+- `worker/revamp.js`, `worker/revamp.css.txt`, `worker/hairline.min.js.txt` — the revamp (home, archive and article upgrades)
 - `worker/index.bundle.js` — same, with headers inlined, for direct upload through the API
 - `d1/schema.sql` — the `posts` table
