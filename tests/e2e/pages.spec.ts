@@ -9,7 +9,8 @@ for (const p of PAGES) {
       page.on("pageerror", (e) => errors.push(e.message));
       const res = await page.goto(p.path, { waitUntil: "load" });
       expect(res?.status()).toBe(200);
-      await expect(page.locator("nav").first()).toBeVisible();
+      await expect(page.locator("nav").first()).toBeAttached(); // on phones the menu folds away
+      await expect(page.locator("h1, h2").first()).toBeVisible();
 
       const broken = await page.evaluate(() =>
         Array.from(document.images)

@@ -3,7 +3,7 @@ import { PAGES, BLOCKED_TERMS, newestArticle } from "./pages";
 
 // Fast checks over HTTP: status codes, security headers, redirects, health.
 test.describe("site responds @smoke", () => {
-  test.skip(({}, info) => info.project.name !== "desktop", "HTTP checks run once");
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "HTTP checks run once"));
   for (const p of PAGES) {
     test(`${p.name} returns 200 with security headers`, async ({ request }) => {
       const res = await request.get(p.path);

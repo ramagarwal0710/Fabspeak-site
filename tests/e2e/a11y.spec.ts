@@ -15,7 +15,7 @@ async function audit(page: import("@playwright/test").Page, label: string) {
 }
 
 test.describe("accessibility", () => {
-  test.skip(({}, info) => info.project.name !== "desktop", "run once, on desktop");
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "run once, on desktop"));
   for (const p of PAGES) {
     test(p.name, async ({ page }) => {
       await page.goto(p.path);
