@@ -1,0 +1,79 @@
+name: fabspeak.com checks
+
+# Runs on every push, every morning, and on demand (Actions tab > Run workflow).
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Site to test"
+        default: "https://fabspeak.com"
+  schedule:
+    - cron: "0 12 * * *" # 7 AM New York (8 AM in summer)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SITE_URL: ${{ inputs.site_url || 'https://fabspeak.com' }}
+
+jobs:
+  e2e:
+    name: Pages, phone layout, accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env:
+          BLOCKED_TERMS: ${{ secrets.BLOCKED_TERMS }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
+
+  lighthouse:
+    name: Speed and quality (Lighthouse)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund @lhci/cli@0.15.x
+      - name: Desktop
+        run: npx lhci autorun --config=lighthouserc.json
+      - name: Phone
+        if: always()
+        run: npx lhci autorun --config=lighthouserc.mobile.json
+
+  links:
+    name: Broken links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund linkinator@6
+      - run: npx linkinator "$SITE_URL" --recurse --skip "^(?!https://fabspeak\.com)" --timeout 15000 --concurrency 8 --retry --format csv > links.csv || (grep -v ",200," links.csv | head -50; exit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: link-report
+          path: links.csv

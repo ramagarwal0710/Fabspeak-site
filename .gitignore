@@ -4,3 +4,10 @@ __pycache__/
 
 # Impeccable engine is downloaded per-machine into ~/.impeccable/bin
 .impeccable/
+
+# Test output
+node_modules/
+playwright-report/
+test-results/
+.lighthouseci/
+links.csv

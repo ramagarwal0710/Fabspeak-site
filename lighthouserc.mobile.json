@@ -1,0 +1,17 @@
+{
+  "ci": {
+    "collect": {
+      "url": ["https://fabspeak.com/", "https://fabspeak.com/archive"],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.7 }],
+        "categories:accessibility": ["error", { "minScore": 0.9 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+        "largest-contentful-paint": ["warn", { "maxNumericValue": 4000 }]
+      }
+    },
+    "upload": { "target": "temporary-public-storage" }
+  }
+}
