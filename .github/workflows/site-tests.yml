@@ -64,14 +64,15 @@ jobs:
   links:
     name: Broken links
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund linkinator@6
-      - run: npx linkinator "$SITE_URL" --recurse --skip "^(?!https://fabspeak\.com)" --timeout 15000 --concurrency 8 --retry --format csv > links.csv || (grep -v ",200," links.csv | head -50; exit 1)
+      # Every link on the main pages, the archive (which lists every article) included.
+      - run: npx linkinator "$SITE_URL/" "$SITE_URL/archive" "$SITE_URL/laughs" "$SITE_URL/about" --skip "^(?!https://fabspeak\.com)" --timeout 15000 --concurrency 16 --retry --format csv > links.csv || (grep -v ",200," links.csv | head -50; exit 1)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

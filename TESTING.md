@@ -7,7 +7,7 @@ Three tools, chosen because they test the live site the way readers meet it and 
 | Pages work on desktop and phone | Playwright (Chromium, Pixel 7 size) | a page is not 200, a script errors, an image is broken, the page scrolls sideways, old v2_/v3_ links stop redirecting, duplicate cards come back, the revamp styles go missing |
 | Accessibility | axe-core inside Playwright | a critical WCAG A/AA problem; serious ones are listed in the report |
 | Speed and quality | Lighthouse CI, desktop and phone | accessibility or SEO under 90, layout shift over 0.1 (speed under target only warns for now) |
-| Broken links | linkinator | any fabspeak.com link that does not load |
+| Broken links | linkinator | any fabspeak.com link on the home, archive, Fab Laughs or About page that does not load |
 
 ## When it runs
 
