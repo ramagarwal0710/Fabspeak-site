@@ -48,7 +48,7 @@ function rvHtml(out) {{
   if (!ct.includes("text/html")) return out;
   const et = out.headers.get("etag");
   if (et) out.headers.set("etag", et.replace(/"$/, RV_TAG + '"'));
-  if (out.status !== 200) return out;
+  if (out.status !== 200 && out.status !== 404) return out;
   out.headers.delete("content-length");
   return new HTMLRewriter().on("head", {{
     element(el) {{
