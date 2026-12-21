@@ -1,0 +1,103 @@
+/* FabSpeak revamp layer r2 (Claude, 2026-12-21).
+   Loaded after site.css on every page. Ports ideas from Animmaster (wafer-style dot-matrix background,
+   mono scramble reveal, page transitions), Skiper UI (animated number counter, theme reveal, command menu)
+   and Vengeance UI (border beam, cursor spotlight card, spotlight navbar, stats counter) to plain CSS + JS
+   with no third-party code, inside the site's existing CSP. Every effect is off under reduced motion. */
+
+/* ── 1. Wafer map behind the hero portrait (signature) ───────────────── */
+.hero3{isolation:isolate;overflow:clip}
+.fx-wafer{position:absolute;z-index:-1;pointer-events:none;left:var(--wx,60%);top:var(--wy,200px);width:var(--ws,560px);aspect-ratio:1;opacity:0;transition:opacity .9s var(--ease-out)}
+.fx-wafer.on{opacity:1}
+.fx-wafer canvas{width:100%;height:100%;display:block}
+@media (max-width:900px){.fx-wafer{display:none}}
+
+/* ── 2. The hero number: bigger, ruled, decoded once ─────────────────── */
+.hero3 .hnum{border-left:3px solid var(--gold-fill);padding:4px 0 4px 14px;margin-top:18px}
+.hero3 .hnum b{font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero3 .hnum b.fx-dec{font-family:var(--f-mono);font-weight:600}
+
+/* ── 3. Receipts strip counts up once ────────────────────────────────── */
+.strip b{display:inline-block;min-width:2ch}
+
+/* ── 4. Cursor spotlight on cards and doors (fine pointers only) ─────── */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .card,.door{position:relative}
+  .card::after,.door::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--gold-fill) 14%,transparent),transparent 62%)}
+  .card:hover::after,.door:hover::after{opacity:1}
+  .card::before,.door::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;z-index:2;
+    padding:1px;border-radius:inherit;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--gold-fill),transparent 70%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .card:hover::before,.door:hover::before{opacity:1}
+}
+
+/* ── 5. Sliding indicator under the primary nav ──────────────────────── */
+nav.main{position:relative}
+nav.main .fx-ink{position:absolute;left:0;bottom:6px;height:2px;width:0;background:var(--gold-fill);border-radius:2px;pointer-events:none;
+  opacity:0;transform:translateX(0);transition:transform .35s var(--ease-out),width .35s var(--ease-out),opacity .2s ease}
+nav.main.fx-has-ink a[aria-current="page"]{border-bottom-color:transparent}
+
+/* ── 6. Reading progress on articles ─────────────────────────────────── */
+.fx-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;pointer-events:none;
+  background:var(--gold-fill);transform-origin:0 50%;transform:scaleX(0)}
+.fx-left{position:fixed;right:16px;bottom:16px;z-index:55;font-family:var(--f-mono);font-size:12px;color:var(--ink-muted);
+  background:color-mix(in srgb,var(--bg-deep) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;
+  padding:7px 12px;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s var(--ease-out);pointer-events:none}
+.fx-left.show{opacity:1;transform:none}
+
+/* ── 7. Border beam on the weekly email form ─────────────────────────── */
+@property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fx-beam{position:relative;border-radius:10px;padding:18px 18px 14px;margin-top:18px;background:var(--bg-surface)}
+.fx-beam::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--fx-a),transparent 0 72%,var(--gold-fill) 86%,transparent 100%),linear-gradient(var(--line),var(--line));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.fx-beam.run::before{animation:fx-spin 4.2s linear infinite}
+.fx-beam .bform{margin-top:0}
+@keyframes fx-spin{to{--fx-a:360deg}}
+
+/* ── 8. Quick search (press / or Ctrl K) ─────────────────────────────── */
+.fx-cmd{border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,calc(100vw - 32px));max-height:min(70vh,560px);
+  background:var(--bg-deep);color:var(--ink);box-shadow:0 30px 80px -30px rgba(0,0,0,.45);margin-top:12vh;overflow:hidden}
+.fx-cmd::backdrop{background:color-mix(in srgb,#000 38%,transparent);backdrop-filter:blur(3px)}
+.fx-cmd[open]{animation:fx-pop .22s var(--ease-out)}
+@keyframes fx-pop{from{opacity:0;transform:translateY(-8px) scale(.985)}}
+.fx-cmd .fx-in{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 16px}
+.fx-cmd input{flex:1;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:18px;min-height:58px}
+.fx-cmd kbd{font-family:var(--f-mono);font-size:11px;color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.fx-cmd ul{list-style:none;margin:0;padding:6px;overflow:auto;max-height:calc(min(70vh,560px) - 100px)}
+.fx-cmd li a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.fx-cmd li a .d{display:block;font-size:.86rem;color:var(--ink-faint);margin-top:2px}
+.fx-cmd li a[aria-selected="true"],.fx-cmd li a:hover{background:var(--bg-raised)}
+.fx-cmd li a[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--gold-fill)}
+.fx-cmd .fx-st{padding:10px 18px 12px;font-size:.88rem;color:var(--ink-faint);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.fx-hint{font-family:var(--f-mono);font-size:10px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;color:var(--ink-faint)}
+@media (hover:none){.fx-hint{display:none}}
+
+/* ── 9. Fab Laughs band: one glow, not forever; shorter on phones ────── */
+.ffl{animation-iteration-count:2}
+@media (max-width:700px){
+  .funnyband{padding-top:10px}
+  .ffl{padding:10px 14px;gap:6px 10px;border-radius:12px}
+  .ffl .ft{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem;flex-basis:100%}
+  .hero3{padding-top:28px}
+  .hero3 .hg{margin-top:18px}
+}
+
+/* ── 10. Page-to-page cross-fade and the theme reveal ────────────────── */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+  html.fx-vt-theme::view-transition-old(root),html.fx-vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  html.fx-vt-theme::view-transition-new(root){z-index:9999}
+}
+
+/* keyboard focus stays obvious on everything new */
+.fx-cmd a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.fx-cmd input,.fx-cmd input:focus,.fx-cmd input:focus-visible{outline:0!important;box-shadow:none!important;border:0!important}
+.fx-cmd .fx-in:focus-within{box-shadow:inset 0 -2px 0 var(--gold-fill)}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-wafer{transition:none}.fx-beam::before{animation:none!important}.fx-progress{display:none}
+}
+@media print{.fx-wafer,.fx-progress,.fx-left,.fx-cmd{display:none!important}}
