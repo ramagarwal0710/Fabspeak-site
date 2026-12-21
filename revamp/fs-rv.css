@@ -9,12 +9,12 @@
 .fx-wafer{position:absolute;z-index:-1;pointer-events:none;left:var(--wx,60%);top:var(--wy,200px);width:var(--ws,560px);aspect-ratio:1;opacity:0;transition:opacity .9s var(--ease-out)}
 .fx-wafer.on{opacity:1}
 .fx-wafer canvas{width:100%;height:100%;display:block}
-@media (max-width:900px){.fx-wafer{display:none}}
+@media (max-width:900px){.fx-wafer.on{opacity:.8}}
 
 /* ── 2. The hero number: bigger, ruled, decoded once ─────────────────── */
 .hero3 .hnum{border-left:3px solid var(--gold-fill);padding:4px 0 4px 14px;margin-top:18px}
 .hero3 .hnum b{font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.hero3 .hnum b.fx-dec{font-family:var(--f-mono);font-weight:600}
+.fx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ── 3. Receipts strip counts up once ────────────────────────────────── */
 .strip b{display:inline-block;min-width:2ch}
@@ -45,6 +45,7 @@ nav.main.fx-has-ink a[aria-current="page"]{border-bottom-color:transparent}
   background:color-mix(in srgb,var(--bg-deep) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;
   padding:7px 12px;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s var(--ease-out);pointer-events:none}
 .fx-left.show{opacity:1;transform:none}
+@media (max-width:700px){.fx-left{display:none}}
 
 /* ── 7. Border beam on the weekly email form ─────────────────────────── */
 @property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -79,7 +80,8 @@ nav.main.fx-has-ink a[aria-current="page"]{border-bottom-color:transparent}
 @media (max-width:700px){
   .funnyband{padding-top:10px}
   .ffl{padding:10px 14px;gap:6px 10px;border-radius:12px}
-  .ffl .ft{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem;flex-basis:100%}
+  .ffl b{font-size:.95rem}
+  .ffl .ft{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem;flex-basis:100%}
   .hero3{padding-top:28px}
   .hero3 .hg{margin-top:18px}
 }
@@ -101,3 +103,8 @@ nav.main.fx-has-ink a[aria-current="page"]{border-bottom-color:transparent}
   .fx-wafer{transition:none}.fx-beam::before{animation:none!important}.fx-progress{display:none}
 }
 @media print{.fx-wafer,.fx-progress,.fx-left,.fx-cmd{display:none!important}}
+
+/* phone header: a search button between Subscribe and Menu */
+.fx-sbtn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.fx-sbtn:hover{border-color:var(--gold-fill);color:var(--gold)}
+.fx-sbtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
